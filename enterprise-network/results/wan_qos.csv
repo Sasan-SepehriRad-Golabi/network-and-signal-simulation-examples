@@ -1,0 +1,5 @@
+policy,traffic,sent,delivered,dropped,loss_percent,mean_delay_ms,p95_delay_ms,mean_abs_delay_variation_ms
+fifo,voice,500,453,47,9.4,160.165,428.923,5.383
+fifo,data,2044,1602,442,21.624,233.696,433.476,2.916
+priority,voice,500,482,18,3.6,8.753,10.523,0.748
+priority,data,2044,1610,434,21.233,274.712,507.435,3.135
