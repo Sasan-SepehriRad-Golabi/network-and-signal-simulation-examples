@@ -1,0 +1,24 @@
+hostname R9-EDGE
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description TO-R9-CORE
+ ip address 10.9.0.1 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/1
+ description WAN-TO-R10-EDGE
+ ip address 172.16.0.2 255.255.255.252
+ no shutdown
+ exit
+router ospf 1
+ router-id 9.9.9.9
+ network 10.9.0.0 0.0.0.3 area 0
+ exit
+router bgp 65009
+ bgp log-neighbor-changes
+ neighbor 172.16.0.1 remote-as 65010
+ network 10.9.60.0 mask 255.255.255.0
+ exit
+router ospf 1
+ redistribute bgp 65009 subnets
+ exit

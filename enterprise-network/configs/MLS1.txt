@@ -1,0 +1,42 @@
+hostname MLS1
+no ip domain-lookup
+ip routing
+vlan 10
+ name DATA
+ exit
+interface GigabitEthernet0/1
+ description TO-MLS2
+ no switchport
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/2
+ description TO-R10-EDGE
+ no switchport
+ ip address 10.0.1.2 255.255.255.252
+ no shutdown
+ exit
+interface FastEthernet0/1
+ description TO-SW1
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+ exit
+interface FastEthernet0/2
+ description TO-SW2
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+ exit
+interface Vlan10
+ description DATA-GATEWAY
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.0 0.0.0.3 area 0
+ network 10.0.1.0 0.0.0.3 area 0
+ network 192.168.10.0 0.0.0.255 area 0
+ passive-interface Vlan10
+ exit
