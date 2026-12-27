@@ -1,0 +1,44 @@
+hostname CME-R10
+no ip domain-lookup
+interface FastEthernet0/0
+ description TO-MLS2
+ ip address 10.0.0.10 255.255.255.252
+ no shutdown
+ exit
+ip route 0.0.0.0 0.0.0.0 10.0.0.9
+ip dhcp excluded-address 192.168.60.1 192.168.60.20
+ip dhcp pool R10-VOICE60
+ network 192.168.60.0 255.255.255.0
+ default-router 192.168.60.1
+ option 150 ip 10.0.0.10
+ exit
+ip dhcp excluded-address 192.168.70.1 192.168.70.20
+ip dhcp pool R10-VOICE70
+ network 192.168.70.0 255.255.255.0
+ default-router 192.168.70.1
+ option 150 ip 10.0.0.10
+ exit
+ip dhcp excluded-address 10.9.60.1 10.9.60.20
+ip dhcp pool R9-VOICE60
+ network 10.9.60.0 255.255.255.0
+ default-router 10.9.60.1
+ option 150 ip 10.0.0.10
+ exit
+telephony-service
+ max-ephones 5
+ max-dn 5
+ ip source-address 10.0.0.10 port 2000
+ auto assign 1 to 3
+ exit
+ephone-dn 1
+ number 1001
+ exit
+ephone-dn 2
+ number 1002
+ exit
+ephone-dn 3
+ number 9001
+ exit
+telephony-service
+ create cnf-files
+ exit

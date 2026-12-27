@@ -1,0 +1,39 @@
+hostname SW3
+no ip domain-lookup
+vlan 20
+ name WLAN
+ exit
+vlan 30
+ name DATA30
+ exit
+vlan 70
+ name VOICE70
+ exit
+interface FastEthernet0/24
+ description TO-MLS2
+ switchport mode trunk
+ switchport trunk allowed vlan 20,30,70
+ no shutdown
+ exit
+interface FastEthernet0/1
+ description WIRELESS-AP
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/2
+ description LAPTOP3
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/3
+ description PHONE2
+ switchport mode access
+ switchport access vlan 30
+ switchport voice vlan 70
+ spanning-tree portfast
+ no shutdown
+ exit

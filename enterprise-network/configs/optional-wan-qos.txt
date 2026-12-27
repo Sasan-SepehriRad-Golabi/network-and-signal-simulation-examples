@@ -1,0 +1,19 @@
+! Apply independently to each WAN border router if supported.
+! 2 Mbps shaper is an illustrative WAN service rate, not a physical link speed.
+class-map match-any VOICE-RTP
+ match ip dscp ef
+ exit
+policy-map WAN-CHILD
+ class VOICE-RTP
+  priority 320
+ class class-default
+  fair-queue
+ exit
+policy-map WAN-PARENT
+ class class-default
+  shape average 2000000
+  service-policy WAN-CHILD
+ exit
+interface GigabitEthernet0/1
+ service-policy output WAN-PARENT
+ exit

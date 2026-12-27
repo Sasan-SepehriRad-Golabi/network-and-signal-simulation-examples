@@ -1,0 +1,28 @@
+hostname SW5
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+vlan 50
+ name DATA50
+ exit
+vlan 60
+ name VOICE60
+ exit
+interface FastEthernet0/24
+ description TO-MLS2
+ switchport mode trunk
+ switchport trunk allowed vlan 50,60
+ no shutdown
+ exit
+interface FastEthernet0/23
+ description TO-SW4
+ switchport mode trunk
+ switchport trunk allowed vlan 50,60
+ no shutdown
+ exit
+interface FastEthernet0/1
+ description PC-TEST
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ no shutdown
+ exit
