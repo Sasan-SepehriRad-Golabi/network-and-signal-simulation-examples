@@ -1,8 +1,16 @@
 # Network and Signal Processing Simulation Examples
-This repository contains some examples of my practical experience in telecommunications, network engineering and distributed systems.
-## Enterprise Network Simulation
-A reconstructed laboratory of VLAN segmentation, centralized DHCP, inter-VLAN routing, OSPF, BGP, network redundancy, IP telephony and quality of service.
-The laboratory is inspired by my professional experience with industrial ICT infrastructure, including redundant and stacked switching systems. 
-It uses synthetic network configurations rather than confidential operational information. The reconstructed laboratory uses independent switches with Rapid PVST+ instead of hardware stacking.
-## Author
+A reconstructed multi-site enterprise network laboratory
+inspired by my industrial ICT experience.
+The project includes:
+- VLAN segmentation and inter-VLAN routing
+- OSPF and BGP routing
+- DHCP and DHCP relay
+- Network redundancy using Rapid PVST+
+- Distributed IP telephony and QoS
+- Cisco IOS configuration examples
+- Python discrete-event WAN queuing simulation
+- Automated unit tests and reproducible simulation results
+
+The network uses synthetic addressing and configurations
+rather than confidential operational information.
 Sasan Sepehrirad (Golabi)
